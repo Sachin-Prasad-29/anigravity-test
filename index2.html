@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Nexcent | Modern Community Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eceef1",
+            "background": "#f7f9fc",
+            "inverse-on-surface": "#eff1f4",
+            "on-tertiary-fixed": "#3e001c",
+            "primary-fixed": "#94f990",
+            "surface": "#f7f9fc",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#d8dadd",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#78dc77",
+            "primary-container": "#4caf50",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#690034",
+            "outline": "#6f7a6b",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "secondary": "#42673f",
+            "secondary-container": "#c3eebb",
+            "secondary-fixed": "#c3eebb",
+            "on-tertiary-fixed-variant": "#861948",
+            "tertiary-fixed-dim": "#ffb1c7",
+            "outline-variant": "#becab9",
+            "on-secondary-container": "#486d45",
+            "on-secondary-fixed": "#002204",
+            "on-surface-variant": "#3f4a3c",
+            "primary": "#006e1c",
+            "surface-variant": "#e0e3e6",
+            "on-background": "#191c1e",
+            "tertiary": "#a63360",
+            "on-secondary-fixed-variant": "#2b4f2a",
+            "secondary-fixed-dim": "#a8d1a1",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed": "#002204",
+            "surface-tint": "#006e1c",
+            "surface-bright": "#f7f9fc",
+            "on-primary-container": "#003c0b",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#f26f9d",
+            "surface-container-highest": "#e0e3e6",
+            "on-surface": "#191c1e",
+            "surface-container-low": "#f2f4f7",
+            "primary-fixed-dim": "#78dc77",
+            "on-primary-fixed-variant": "#005313",
+            "tertiary-fixed": "#ffd9e2",
+            "surface-container-high": "#e6e8eb",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface antialiased">
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+    <nav class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-container text-3xl" data-icon="polymer">polymer</span>
+        <span class="text-2xl font-extrabold tracking-tighter text-zinc-900 dark:text-zinc-50">Nexcent</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a class="text-green-600 dark:text-green-400 font-semibold border-b-2 border-green-600 dark:border-green-400 pb-1"
+          href="#">Home</a>
+        <a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          href="#">Service</a>
+        <a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          href="#">Feature</a>
+        <a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          href="#">Product</a>
+        <a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          href="#">Testimonial</a>
+        <a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          href="#">FAQ</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="text-green-600 font-medium px-4 py-2 rounded-md hover:bg-zinc-100 transition-all">Login</button>
+        <button
+          class="bg-primary-container text-white px-6 py-2.5 rounded-xl font-semibold shadow-sm hover:brightness-110 transition-all active:scale-95">Sign
+          up</button>
+      </div>
+    </nav>
+  </header>
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="bg-surface-container-low py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8">
+          <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-on-surface leading-[1.1]">
+            Lessons and insights <span class="text-primary-container">from 8 years</span>
+          </h1>
+          <p class="text-lg text-on-surface-variant max-w-lg leading-relaxed">
+            Where to grow your business as a photographer: site or social media? Build your presence where your audience
+            lives.
+          </p>
+          <button
+            class="bg-primary-container text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-lg transition-all active:scale-95">
+            Register
+          </button>
+        </div>
+        <div class="relative group">
+          <div
+            class="absolute inset-0 bg-primary-container/10 blur-3xl rounded-full scale-75 group-hover:scale-100 transition-transform duration-700">
+          </div>
+          <img alt="Team collaborating" class="relative w-full h-auto rounded-3xl object-cover aspect-[4/3] shadow-2xl"
+            data-alt="Modern digital illustration of people working together"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiHYrAhMmpnMiBmmIoSHjF6OduqmxNjdFKtwFY1gRyL-g3LToJOYoRD4pguqviK9jLQEd7wbgjn_z2BH8OYW-3s0QOt8R8voTK2gnZGCSondRNxSww_BwVFYCe1E5g2V3iykh5ndtcmUwF5_M19fWH8INNsB7ta49ZpkkeYL7hasGtQKAMwmMzRjNhyeViLOarlYThzX0VqT4NAi6tIP9FtY5B6RApGN2x4mIjvv-AyXOdT8in6lyfUWD4zj-9ts20bY9XC8gw" />
+        </div>
+      </div>
+    </section>
+    <!-- Clients Section -->
+    <section class="py-20 bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-6 text-center space-y-12">
+        <div class="space-y-2">
+          <h2 class="text-3xl font-bold text-on-surface">Our Clients</h2>
+          <p class="text-on-surface-variant">We have been working with some Fortune 500+ clients</p>
+        </div>
+        <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 grayscale opacity-60">
+          <span class="material-symbols-outlined text-5xl" data-icon="corporate_fare">corporate_fare</span>
+          <span class="material-symbols-outlined text-5xl" data-icon="apartment">apartment</span>
+          <span class="material-symbols-outlined text-5xl" data-icon="business">business</span>
+          <span class="material-symbols-outlined text-5xl" data-icon="factory">factory</span>
+          <span class="material-symbols-outlined text-5xl" data-icon="domain">domain</span>
+          <span class="material-symbols-outlined text-5xl" data-icon="location_city">location_city</span>
+          <span class="material-symbols-outlined text-5xl" data-icon="store">store</span>
+        </div>
+      </div>
+    </section>
+    <!-- Community Section -->
+    <section class="py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+          <h2 class="text-4xl font-extrabold text-on-surface">Manage your entire community in a single system</h2>
+          <p class="text-on-surface-variant text-lg">Who is Nexcent suitable for?</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="bg-surface-container-lowest p-10 rounded-2xl text-center space-y-4 shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+            <div class="w-16 h-16 bg-secondary-container rounded-xl flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-on-secondary-container text-3xl"
+                data-icon="groups">groups</span>
+            </div>
+            <h3 class="text-2xl font-bold text-on-surface">Membership Organisations</h3>
+            <p class="text-on-surface-variant leading-relaxed">Our membership management software provides full
+              automation of membership renewals and payments.</p>
+          </div>
+          <!-- Card 2 -->
+          <div
+            class="bg-surface-container-lowest p-10 rounded-2xl text-center space-y-4 shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+            <div class="w-16 h-16 bg-secondary-container rounded-xl flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-on-secondary-container text-3xl"
+                data-icon="account_balance">account_balance</span>
+            </div>
+            <h3 class="text-2xl font-bold text-on-surface">National Associations</h3>
+            <p class="text-on-surface-variant leading-relaxed">Optimize your network of associations with our advanced
+              management tools and detailed reporting.</p>
+          </div>
+          <!-- Card 3 -->
+          <div
+            class="bg-surface-container-lowest p-10 rounded-2xl text-center space-y-4 shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+            <div class="w-16 h-16 bg-secondary-container rounded-xl flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-on-secondary-container text-3xl"
+                data-icon="diversity_3">diversity_3</span>
+            </div>
+            <h3 class="text-2xl font-bold text-on-surface">Clubs And Groups</h3>
+            <p class="text-on-surface-variant leading-relaxed">Tailored specifically for local sports clubs, social
+              groups, and non-profits looking to grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Unlock Section -->
+    <section class="py-24 bg-surface-container-lowest overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+          <img alt="Office environment" class="relative rounded-3xl shadow-xl"
+            data-alt="Modern workspace with collaborative atmosphere"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQjWeRu5E7pWNfECUOhNk3yUkQ--YVSReT5TAKwit2b5Fv1V57wGoCUjjnPJ9D4PVWXx8giWG8MlIUPtNP70nbmDC-BEM7XkNH6IQW77wB2gmSA3sKWZsSjN3x_gQtDBrW9w4FMjiPdA1RYJhkyE4ZX3wJTsgrCy_ZDsSoYKhJPjVjhDj4qwnforhBZfPGJIc3geB6vIEW0rh6IGyDIO0ZoZk6WfkRjw4wnofWR--XSvlu_CaxsLIo7oTlK9Z3qjskqng9XmOP" />
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-4xl font-extrabold text-on-surface leading-tight">
+            The unseen of spending three years at Pixelgrade
+          </h2>
+          <p class="text-on-surface-variant leading-relaxed text-lg">
+            When joining the Pixelgrade team, we understood that we are part of something bigger. Our mission is to
+            provide the best tools for communities to thrive, focusing on simplicity and transparency.
+          </p>
+          <p class="text-on-surface-variant leading-relaxed">
+            We spent years refining the underlying architecture to ensure that every interaction is seamless, allowing
+            you to focus on what matters most: your members.
+          </p>
+          <button
+            class="bg-primary-container text-white px-8 py-3.5 rounded-xl font-bold hover:shadow-lg transition-all active:scale-95">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Achievements Section -->
+    <section class="py-20 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div class="space-y-4">
+          <h2 class="text-4xl font-extrabold text-on-surface">Helping a local <br /><span
+              class="text-primary-container">business reinvent itself</span></h2>
+          <p class="text-on-surface-variant">We reached here with our hard work and dedication</p>
+        </div>
+        <div class="grid grid-cols-2 gap-y-12 gap-x-8">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary-container text-4xl" data-icon="groups">groups</span>
+            <div>
+              <p class="text-2xl font-bold text-on-surface">2,245,341</p>
+              <p class="text-on-surface-variant text-sm">Members</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary-container text-4xl"
+              data-icon="handshake">handshake</span>
+            <div>
+              <p class="text-2xl font-bold text-on-surface">46,328</p>
+              <p class="text-on-surface-variant text-sm">Clubs</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary-container text-4xl"
+              data-icon="event_available">event_available</span>
+            <div>
+              <p class="text-2xl font-bold text-on-surface">828,867</p>
+              <p class="text-on-surface-variant text-sm">Event Bookings</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary-container text-4xl" data-icon="payments">payments</span>
+            <div>
+              <p class="text-2xl font-bold text-on-surface">1,926,436</p>
+              <p class="text-on-surface-variant text-sm">Payments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Calendar Section -->
+    <section class="py-24 bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div class="order-2 md:order-1 relative">
+          <img alt="Analytics dashboard" class="rounded-3xl shadow-xl"
+            data-alt="Close-up of a digital design project on a screen"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuRsaP2Z-LJf_6JC3VtKF7jJ5nKGsUrI5AA3ULsSgHp8mIbezJ2-u2nYtiSpfOxhmuEdO4PxlencuYmqFMwPWFhgKvsfBBtaCPttaE1nRRFDoR7vegGjp84LsmMxrbA9D9gb59tvlwSznj9DYxg0PlAXgUk1SxiFHcJoJDHdDHbxOGkaUZS5di2x-Y6fHYFR_Z7yTtcJEOx2_k_avqsbEHmeqDfKkDRe_Gn22SI_o1fq0TnW7fZF1slQUUumWKDxIHnGwUOanx" />
+        </div>
+        <div class="order-1 md:order-2 space-y-6">
+          <h2 class="text-4xl font-extrabold text-on-surface leading-tight">
+            How to design your site footer like we did
+          </h2>
+          <p class="text-on-surface-variant leading-relaxed text-lg">
+            Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante
+            hendrerit. Donec et mollis dolor.
+          </p>
+          <p class="text-on-surface-variant leading-relaxed">
+            At Nexcent, we believe in the power of good design. Our tools allow you to customize every aspect of your
+            site to match your unique brand identity.
+          </p>
+          <button
+            class="bg-primary-container text-white px-8 py-3.5 rounded-xl font-bold hover:shadow-lg transition-all active:scale-95">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-24 bg-surface-container-low">
+      <div class="max-w-3xl mx-auto px-6 text-center space-y-10">
+        <h2 class="text-4xl md:text-6xl font-extrabold text-on-surface leading-[1.1]">
+          Pellentesque suscipit fringilla libero eu.
+        </h2>
+        <button
+          class="inline-flex items-center gap-2 bg-primary-container text-white px-10 py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-all active:scale-95 group">
+          Get a Demo
+          <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+            data-icon="arrow_forward">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-zinc-900 pt-20 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-6">
+      <!-- Brand Column -->
+      <div class="space-y-8">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-green-500 text-3xl" data-icon="polymer">polymer</span>
+          <span class="text-xl font-bold text-white">Nexcent</span>
+        </div>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Copyright © 2024 Nexcent. <br />All rights reserved.
+        </p>
+        <div class="flex gap-4">
+          <a class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 hover:bg-green-500 hover:text-white transition-all"
+            href="#">
+            <span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+          </a>
+          <a class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 hover:bg-green-500 hover:text-white transition-all"
+            href="#">
+            <span class="material-symbols-outlined text-lg" data-icon="public">public</span>
+          </a>
+          <a class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 hover:bg-green-500 hover:text-white transition-all"
+            href="#">
+            <span class="material-symbols-outlined text-lg" data-icon="podcasts">podcasts</span>
+          </a>
+        </div>
+      </div>
+      <!-- Links Column 1 -->
+      <div class="space-y-6">
+        <h4 class="text-white font-bold text-lg">Company</h4>
+        <ul class="space-y-4">
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">About us</a></li>
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Blog</a></li>
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Contact us</a></li>
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <!-- Links Column 2 -->
+      <div class="space-y-6">
+        <h4 class="text-white font-bold text-lg">Support</h4>
+        <ul class="space-y-4">
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Help center</a></li>
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Terms of service</a></li>
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Legal</a></li>
+          <li><a
+              class="text-zinc-400 hover:text-white transition-colors hover:underline decoration-green-500 underline-offset-4"
+              href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+      <!-- Newsletter Column -->
+      <div class="space-y-6">
+        <h4 class="text-white font-bold text-lg">Stay up to date</h4>
+        <div class="relative group">
+          <input
+            class="w-full bg-zinc-800 border-none rounded-xl py-3 px-4 text-zinc-200 focus:ring-2 focus:ring-green-500/50 transition-all placeholder:text-zinc-500"
+            placeholder="Your email address" type="email" />
+          <button
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-green-500 transition-colors">
+            <span class="material-symbols-outlined" data-icon="send">send</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="max-w-7xl mx-auto px-6 mt-20 pt-10 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-4 text-zinc-500 text-xs">
+      <div class="flex gap-8">
+        <a class="hover:text-green-400" href="#">Home</a>
+        <a class="hover:text-green-400" href="#">Service</a>
+        <a class="hover:text-green-400" href="#">Feature</a>
+        <a class="hover:text-green-400" href="#">Product</a>
+        <a class="hover:text-green-400" href="#">Testimonial</a>
+        <a class="hover:text-green-400" href="#">FAQ</a>
+      </div>
+      <p>© 2024 Nexcent. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

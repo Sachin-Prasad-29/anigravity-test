@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin Kumar Prasad | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            background: #050505;
+            color: #ffffff;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .ui-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none; /* Let clicks pass through to 3D canvas */
+            display: flex;
+            align-items: center;
+            padding: 5rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            pointer-events: auto; /* Enable interaction for the card */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .greeting {
+            font-size: 1.2rem;
+            color: #aaa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(165, 180, 252, 0.3);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #c7d2fe;
+            margin-bottom: 2rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #e0e7ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover {
+            background: rgba(99, 102, 241, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .experience {
+            font-size: 1.1rem;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .experience span {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top-color: #6366f1;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Instructions */
+        .instruction {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            pointer-events: none;
+            text-align: center;
+            z-index: 2;
+            animation: pulse 2s infinite;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        @media (max-width: 768px) {
+            .ui-container {
+                padding: 2rem;
+                align-items: flex-end;
+            }
+            .glass-card {
+                padding: 2rem;
+                margin-bottom: 4rem;
+            }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Personal Info overlay -->
+    <div class="ui-container">
+        <div class="glass-card">
+            <div class="greeting">Hello, I'm</div>
+            <h1>Sachin Kumar Prasad</h1>
+            <h2>Front-end Developer</h2>
+            
+            <div class="skills">
+                <div class="skill-tag">Vue.js</div>
+                <div class="skill-tag">React.js</div>
+                <div class="skill-tag">Node.js</div>
+                <div class="skill-tag">Three.js</div>
+                <div class="skill-tag">HTML5/CSS3</div>
+                <div class="skill-tag">UI/UX</div>
+            </div>
+
+            <div class="experience">
+                <span>4+</span> years of crafting digital experiences
+            </div>
+        </div>
+    </div>
+
+    <div class="instruction">
+        Drag to rotate • Scroll to zoom • Click 3D UI panels to interact
+    </div>
+
+    <!-- Load Three.js safely from a CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // Set up the scene, camera, and renderer
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050505, 0.05);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, 8);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Map mouse controls to OrbitControls
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.enablePan = false;
+        controls.minDistance = 3;
+        controls.maxDistance = 15;
+
+        // Add soft lighting to make objects look nice
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0x6366f1, 2, 50);
+        pointLight1.position.set(5, 5, 5);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0xa5b4fc, 2, 50);
+        pointLight2.position.set(-5, -5, -5);
+        scene.add(pointLight2);
+
+        // Group corresponding to draggable 3D UI cards
+        const uiGroup = new THREE.Group();
+        scene.add(uiGroup);
+
+        // Create representations of generic "UI Cards/Mocks" floating in 3D
+        const cards = [];
+        const cardGeometry = new THREE.BoxGeometry(2.5, 3.5, 0.1);
+        const accentColors = [0x4f46e5, 0xec4899, 0x0ea5e9, 0x10b981, 0x8b5cf6];
+
+        for (let i = 0; i < 5; i++) {
+            // Give them a glass-like realistic appearance
+            const material = new THREE.MeshPhysicalMaterial({
+                color: accentColors[i % accentColors.length],
+                metalness: 0.2,
+                roughness: 0.1,
+                transparent: true,
+                opacity: 0.85,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1,
+                side: THREE.DoubleSide
+            });
+
+            const card = new THREE.Mesh(cardGeometry, material);
+            
+            // Randomize position in a radial format so they look dynamic
+            const radius = 4.5;
+            const theta = (i / 5) * Math.PI * 2;
+            const yOffset = (Math.random() - 0.5) * 4;
+            
+            card.position.x = radius * Math.cos(theta);
+            card.position.y = yOffset;
+            card.position.z = radius * Math.sin(theta);
+            
+            card.lookAt(0, 0, 0);
+            
+            // Add wireframe highlighting to edges
+            const edges = new THREE.EdgesGeometry(cardGeometry);
+            const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ 
+                color: 0xffffff, transparent: true, opacity: 0.4 
+            }));
+            card.add(line);
+
+            // Mock "UI Elements" on the card
+            const innerMockMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 0.3, transparent: true });
+            const mockBar = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.1, 0.15), innerMockMaterial);
+            mockBar.position.set(0, 1.2, 0);
+            card.add(mockBar);
+
+            const mockImage = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.2, 0.15), innerMockMaterial);
+            mockImage.position.set(0, 0.4, 0);
+            card.add(mockImage);
+
+            const mockLines = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.6, 0.15), innerMockMaterial);
+            mockLines.position.set(0, -0.7, 0);
+            card.add(mockLines);
+
+            // Save data for interaction/animation
+            card.userData = {
+                originalScale: card.scale.clone(),
+                targetScale: card.scale.clone(),
+                originalColor: material.color.clone(),
+                isActive: false,
+                floatSpeed: Math.random() * 0.02 + 0.01,
+                floatOffset: Math.random() * Math.PI * 2
+            };
+
+            uiGroup.add(card);
+            cards.push(card);
+        }
+
+        // Add an ambient background particle effect
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 800;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 25;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0xc7d2fe,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Raycaster definition for clicking elements
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let hoveredCard = null;
+
+        window.addEventListener('mousemove', (event) => {
+            // Update mouse vector dynamically
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        window.addEventListener('click', () => {
+            // Perform raycasting
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(cards);
+
+            if (intersects.length > 0) {
+                const object = intersects[0].object;
+                
+                // Toggle state of clicked card
+                object.userData.isActive = !object.userData.isActive;
+                
+                if (object.userData.isActive) {
+                    object.userData.targetScale.set(1.4, 1.4, 1.4);
+                    object.material.color.setHex(0xffffff);
+                    object.material.opacity = 1.0;
+                } else {
+                    object.userData.targetScale.copy(object.userData.originalScale);
+                    object.material.color.copy(object.userData.originalColor);
+                    object.material.opacity = 0.85;
+                }
+            } else {
+                // Clicking mostly outside reset everything
+                cards.forEach(card => {
+                    card.userData.isActive = false;
+                    card.userData.targetScale.copy(card.userData.originalScale);
+                    card.material.color.copy(card.userData.originalColor);
+                    card.material.opacity = 0.85;
+                });
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Hide loader gently
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 800);
+            }, 500);
+        });
+
+        // Loop handles updates, controls and animation
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const elapsedTime = clock.getElapsedTime();
+
+            // Rotate the entire group of screens slowly
+            uiGroup.rotation.y = elapsedTime * 0.05;
+            uiGroup.rotation.x = Math.sin(elapsedTime * 0.1) * 0.1;
+
+            particlesMesh.rotation.y = -elapsedTime * 0.02;
+
+            // Update Cards Scale and slight bobbing
+            cards.forEach(card => {
+                card.scale.lerp(card.userData.targetScale, 0.1);
+                card.position.y += Math.sin(elapsedTime * card.userData.floatSpeed * 100 + card.userData.floatOffset) * 0.003;
+            });
+
+            // Handle hover logic
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(cards);
+            
+            cards.forEach(card => {
+                if(!card.userData.isActive) {
+                    card.material.opacity = 0.85;
+                }
+            });
+
+            let isHovered = false;
+            if (intersects.length > 0) {
+                isHovered = true;
+                const object = intersects[0].object;
+                if(!object.userData.isActive) {
+                    object.material.opacity = 1.0;
+                }
+            }
+            
+            document.body.style.cursor = isHovered ? 'pointer' : 'default';
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
